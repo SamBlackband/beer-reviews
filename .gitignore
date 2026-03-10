@@ -1,0 +1,19 @@
+# Beer Reviews
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.env
+*.db
+*.sqlite3
+venv/
+.venv/
+data/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}My Beer Reviews{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3">My Reviews <span class="badge bg-secondary">{{ beers|length }}</span></h1>
+  <a href="{{ url_for('add_beer') }}" class="btn btn-warning">+ Add Beer</a>
+</div>
+
+{% if beers %}
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for beer in beers %}
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-0">{{ beer.name }}</h5>
+          <p class="text-muted small mb-2">{{ beer.brewery }}{% if beer.style %} &middot; {{ beer.style }}{% endif %}</p>
+          <p class="mb-2">
+            {% for i in range(1, 6) %}
+              {% if i <= beer.rating %}⭐{% else %}☆{% endif %}
+            {% endfor %}
+            <span class="ms-1 small text-muted">{{ beer.rating }}/5</span>
+          </p>
+          {% if beer.notes %}
+            <p class="card-text small text-truncate">{{ beer.notes }}</p>
+          {% endif %}
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <small class="text-muted">{{ beer.date_added.strftime('%b %d, %Y') }}</small>
+          <a href="{{ url_for('beer_detail', beer_id=beer.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-center py-5">
+    <p class="text-muted fs-5">No beers reviewed yet.</p>
+    <a href="{{ url_for('add_beer') }}" class="btn btn-warning">Add your first beer</a>
+  </div>
+{% endif %}
+{% endblock %}
